@@ -35,11 +35,16 @@ fi
 # (page text, console errors), so its file tools stay in this checkout: read here, write only under results/.
 # shellcheck disable=SC1091  # sourced from the repo root, like the phone scripts
 source scripts/llm_env.sh || exit 1
+# UYSA: the budget cap uses Claude Code's own price estimate. For another provider (llm_base_url) the model is
+# unknown to it and priced at a guess (NanoGPT subscription: real cost 0), so a small cap would end the agent early.
+if [ -z "${MAX_BUDGET_USD:-}" ]; then
+  if [ -n "${LLM_BASE_URL:-}" ]; then MAX_BUDGET_USD=25; else MAX_BUDGET_USD=0.35; fi
+fi
 # UYSA: a test/demo account comes from the TEST_LOGIN secret (never the public brief or run inputs)
 LOGIN_NOTE=""
 [ -n "${TEST_LOGIN:-}" ] && LOGIN_NOTE=" Test account for the login screen (demo data only): ${TEST_LOGIN}."
 claude -p "Read $BRIEF and personas.json, then do the mission until the final report. PERSONA=$PERSONA PLATFORM=web URL=$WEB_URL. Device: $DEVICE, theme ${THEME:-light}${A11Y}, language $LOCALE. The site is already open in the phone's browser: use the commands of the brief directly. Report anything that does not fit this screen (cut text, off-screen buttons, content under fixed bars, sideways scrolling, broken layout).${LOGIN_NOTE}" \
-  --model "${MODEL:-sonnet}" --max-turns 400 --max-budget-usd "${MAX_BUDGET_USD:-0.35}" --output-format json \
+  --model "${MODEL:-sonnet}" --max-turns 400 --max-budget-usd "$MAX_BUDGET_USD" --output-format json \
   --tools "$AGENT_TOOLS" --allowedTools "Bash(bash scripts/web/gesture.sh:*),Bash(python3 scripts/web/screen.py:*),Bash(python3 scripts/web/type.py:*),Bash(sleep:*),Bash(ls:*),Bash(mkdir:*),Read(./**),Edit(./results/**)" \
   > results/agent-output.json 2> results/agent-errors.txt
 CODE=$?
