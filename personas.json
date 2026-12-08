@@ -214,5 +214,50 @@
     "locale": "en-IN",
     "geo": [12.9716, 77.5946],
     "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "ayse",
+    "platform": "web",
+    "profile": "Gebze'de küçük bir gıda işletmesinin satın almacısı, 58 yaşında, eski küçük iPhone'unda büyük yazı kullanıyor, Türkçe okuyor, teknolojiyle arası orta.",
+    "goal": "Siteyi ilk kez açıyor: ne sunduğunu anlamak ve ana hesaplama/işlemi tek başına bitirmek.",
+    "locale": "tr-TR",
+    "geo": [40.8028, 29.4307],
+    "device": {"name": "iPhone SE, Safari (WebKit), yazı %150", "emulate": "iPhone SE", "theme": "light", "text_scale": 1.5}
+  },
+  {
+    "id": "selim",
+    "platform": "web",
+    "profile": "Saha sorumlusu, 49 yaşında, Android telefonunda yazı boyutu %200, Türkçe okuyor, çalışırken tek elle bakıyor.",
+    "goal": "Ana işlemi baştan sona yapıp sonucu okumak; büyük yazıda hiçbir şeyin kesilmediğini görmek.",
+    "locale": "tr-TR",
+    "geo": [40.7656, 29.9406],
+    "device": {"name": "Pixel 7, Chrome (Chromium), yazı %200", "emulate": "Pixel 7", "theme": "light", "text_scale": 2.0}
+  },
+  {
+    "id": "zeynep",
+    "platform": "web",
+    "profile": "Ofis müdürü, 38 yaşında, işleri tablette yapıyor, Türkçe okuyor, düzen ve tutarlılığa dikkat eder.",
+    "goal": "Ana sayfaları ve formları gezmek; tablet ekranında boşluk, hizalama ve okunurluk sorunlarını bulmak.",
+    "locale": "tr-TR",
+    "geo": [41.0082, 28.9784],
+    "device": {"name": "iPad Mini, Safari (WebKit)", "emulate": "iPad Mini", "theme": "light"}
+  },
+  {
+    "id": "emre",
+    "platform": "web",
+    "profile": "Gece vardiyası planlamacısı, 31 yaşında, telefonu hep koyu temada, Türkçe okuyor, sabırsız.",
+    "goal": "Ana işleme en kısa yoldan ulaşmak; koyu temada okunmayan yazı, kaybolan çizgi veya buton var mı bakmak.",
+    "locale": "tr-TR",
+    "geo": [40.9862, 29.0303],
+    "device": {"name": "Galaxy S24, Chrome (Chromium), koyu tema", "emulate": "Galaxy S24", "theme": "dark"}
+  },
+  {
+    "id": "daniel",
+    "platform": "web",
+    "profile": "Procurement manager at a foreign buyer, 45, reads English only, uses an iPhone 15 in dark mode.",
+    "goal": "Understand what the site offers and complete the main calculation or task without speaking Turkish; report untranslated text that blocks him.",
+    "locale": "en-GB",
+    "geo": [51.5072, -0.1276],
+    "device": {"name": "iPhone 15, Safari (WebKit), dark mode", "emulate": "iPhone 15", "theme": "dark"}
   }
 ]

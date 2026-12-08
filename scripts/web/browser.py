@@ -71,6 +71,39 @@ def call(do, *args, timeout=90):
         raise SystemExit(f"the browser is not running ({e.__class__.__name__}): scripts/web/run_agent.sh starts it") from None
 
 
+def text_scale(persona):
+    """device.text_scale of the persona in personas.json (UYSA addition): the phone's text size setting,
+    1.0 = default, 2.0 = 200%. Browsers in Playwright have no such setting, so TEXT_SCALE_JS emulates it."""
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "..", "..", "personas.json"), encoding="utf-8") as f:
+            for p in json.load(f):
+                if p.get("id") == persona:
+                    return float(p.get("device", {}).get("text_scale", 1) or 1)
+    except (OSError, ValueError):
+        pass
+    return 1.0
+
+
+# Multiplies every element's font size by the scale, like the OS text size setting does for a page
+# that does not lock it: originals are read first, then written as px, so nothing compounds.
+TEXT_SCALE_JS = """(() => {
+  const S = __SCALE__, done = new WeakMap();
+  const run = () => {
+    const els = [...document.querySelectorAll('body, body *')].filter(e => !done.has(e));
+    const sizes = els.map(e => {
+      const p = e.parentElement, cs = parseFloat(getComputedStyle(e).fontSize);
+      if (p && done.has(p) && cs === parseFloat(getComputedStyle(p).fontSize)) return done.get(p);
+      return cs;
+    });
+    els.forEach((e, i) => { done.set(e, sizes[i]); if (sizes[i]) e.style.setProperty('font-size', (sizes[i] * S) + 'px', 'important'); });
+  };
+  let t = null;
+  const later = () => { clearTimeout(t); t = setTimeout(run, 50); };
+  document.addEventListener('DOMContentLoaded', () => { run(); new MutationObserver(later).observe(document.body, {childList: true, subtree: true}); });
+  window.addEventListener('load', run);
+})();"""
+
+
 class Browser:
     """The persona's phone: one browser context, the newest tab in front."""
 
@@ -96,6 +129,9 @@ class Browser:
             )
         self.browser = getattr(pw, self.engine).launch(headless=True)
         self.context = self.browser.new_context(**opts)
+        scale = text_scale(env.get("PERSONA", ""))
+        if scale and scale != 1:
+            self.context.add_init_script(TEXT_SCALE_JS.replace("__SCALE__", str(scale)))
         if self.hosts:
             blocked = lambda url: host_blocked(url, self.hosts)  # noqa: E731
             self.context.route(blocked, self._block)
